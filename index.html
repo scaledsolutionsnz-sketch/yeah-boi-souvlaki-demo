@@ -290,6 +290,22 @@ footer{background:var(--dark);color:rgba(255,255,255,.72);padding:64px 0 26px}
 </style>
 </head>
 <body>
+<!-- Holiday closure (Matt, 23 Dec 2026): shows until Tue 5 Jan 2027 NZ time, hides itself from Wed 6 Jan. -->
+<div id="holiday-closed" style="position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--gold);color:var(--ink);text-align:center;font-weight:600;font-size:15px;line-height:1.4;padding:10px 16px;box-shadow:0 -4px 14px rgba(0,0,0,.18);">
+  We're closed for the holidays and back open Wednesday 6 January. Merry Christmas from Yeah Boi Souvlaki!
+</div>
+<script>
+(function(){
+  var nz = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
+  if (nz >= '2027-01-06') { var b = document.getElementById('holiday-closed'); if (b) b.remove(); return; }
+  document.documentElement.style.scrollPaddingBottom = '60px';
+  document.addEventListener('DOMContentLoaded', function(){
+    document.body.style.paddingBottom = '60px';
+    var h = document.getElementById('hours-text');
+    if (h) h.textContent = 'Closed for the holidays, back open Wednesday 6 January';
+  });
+})();
+</script>
 
 <!-- intro -->
 <div id="intro">
@@ -601,7 +617,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.72);padding:64px 0 26px}
         </div>
         <div class="crow">
           <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><b>Hours</b><span>See Facebook for current trading hours</span></div>
+          <div><b>Hours</b><span id="hours-text">See Facebook for current trading hours</span></div>
         </div>
         <div class="socials">
           <a href="https://www.facebook.com/yeahboisouvlaki/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
